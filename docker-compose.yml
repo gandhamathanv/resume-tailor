@@ -1,0 +1,47 @@
+services:
+  dossier:
+    image: ghcr.io/aientech/dossier:latest
+    env_file: dossier.env
+    environment:
+      DATABASE_URL: file:/data/dossier.db
+    volumes:
+      - dossier-data:/data
+    ports:
+      - "127.0.0.1:3002:3000"
+    restart: unless-stopped
+
+  app:
+    build: .
+    depends_on:
+      - dossier
+    ports:
+      - "127.0.0.1:${APP_PORT:-3001}:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DOSSIER_DB_PATH: /dossier/dossier.db
+      # Overrides .env so the Host allowlist and MCP links match the port actually published above.
+      APP_PORT: ${APP_PORT:-3001}
+    volumes:
+      - ./output:/app/output
+      # Read-only: Dossier's journal mode is `delete` (not WAL), so no -shm/-wal files are needed.
+      - dossier-data:/dossier:ro
+    init: true
+    pids_limit: 256
+    mem_limit: 2g
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  dossier-data: {}

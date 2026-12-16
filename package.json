@@ -1,0 +1,30 @@
+{
+  "name": "resume-tailor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI document generator: tailors structured profile data to a role brief with Gemini (model fallback chain) and compiles a one-page ATS-friendly LaTeX PDF.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@google/genai": "^3.10.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.2",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

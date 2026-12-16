@@ -1,0 +1,9 @@
+node_modules
+.next
+output
+.git
+.env*
+!.env.example
+*.db
+dossier.env
+dossier-password.txt
